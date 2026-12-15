@@ -31,7 +31,7 @@ def fetch_dem(lat_min, lat_max, lon_min, lon_max):
     return dem[0], transform
 
 
-def terrain_grid(points, margin=200, res=10):
+def terrain_grid(points, margin=200, res=5):
     """Return a regular grid in metres (GX, GY) with heights Z around the route."""
     xy, crs = project(points)
     xs = [p[0] for p in xy]

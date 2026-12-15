@@ -58,6 +58,17 @@ if __name__ == "__main__":
         flags.append("--roads")
     if ask_yes("Add terrain (hills)?", default=False):
         flags += ["--exag", ask_number("  How much exaggeration?", 2)]
+    if ask_yes("Add a frame with text?"):
+        flags.append("--frame")
+        title = input("  Title (e.g. race name): ").strip()
+        if title:
+            flags += ["--title", title]
+    if ask_yes("Hide start and finish (privacy)?"):
+        flags += ["--privacy", ask_number("  How many metres at each end?", 200)]
+    if ask_yes("Holes for magnets on the back?", default=False):
+        flags += ["--magnets",
+                "--magnet-d", ask_number("  Magnet diameter (mm)?", 8),
+                "--magnet-h", ask_number("  Magnet thickness (mm)?", 2)]
 
     print("\nFetching terrain...")
     run("terrain.py", gpx)
@@ -66,4 +77,4 @@ if __name__ == "__main__":
 
     out = f"output/{name}.3mf"
     shutil.move("output/race.3mf", out)
-    print(f"\nDone! Open {out} in Bambu Studio.")
+    print(f"\nDone! {out} is ready.")
