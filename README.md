@@ -2,6 +2,8 @@
 
 Turn a GPX file into a 3MF file for printing.
 
+<img src="docs/image_github.jpg" width="500" alt="Framed route map">
+
 ## Data sources
 
 - Elevation: [Copernicus GLO-30 DEM](https://registry.opendata.aws/copernicus-dem/) (30 m, global, no API key)
